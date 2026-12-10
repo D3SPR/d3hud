@@ -1,0 +1,8 @@
+{
+  "primary": "{{colors.primary.default.hex}}",
+  "onPrimary": "{{colors.on_primary.default.hex}}",
+  "tertiary": "{{colors.tertiary.default.hex}}",
+  "error": "{{colors.error.default.hex}}",
+  "green": "{{colors.green.default.hex}}",
+  "yellow": "{{colors.yellow.default.hex}}"
+}

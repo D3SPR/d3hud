@@ -1,0 +1,3 @@
+#%PAM-1.0
+# The D3HUD lock screen's password check (services/Lock.qml).
+auth    required    pam_unix.so

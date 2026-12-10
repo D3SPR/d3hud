@@ -1,0 +1,20 @@
+// Add these to the binds { } block of ~/.config/niri/config.kdl.
+binds {
+    Mod+Space hotkey-overlay-title="Launcher (D3HUD)" { spawn "qs" "ipc" "-c" "d3hud" "call" "d3hud" "launcher"; }
+    Mod+D hotkey-overlay-title="HUD (D3HUD)" { spawn "qs" "ipc" "-c" "d3hud" "call" "d3hud" "hud"; }
+    Mod+V hotkey-overlay-title="Clipboard history (D3HUD)" { spawn "qs" "ipc" "-c" "d3hud" "call" "d3hud" "clipboard"; }
+    Mod+Shift+Space hotkey-overlay-title="Commands (D3HUD)" { spawn "qs" "ipc" "-c" "d3hud" "call" "d3hud" "commands"; }
+    Mod+S hotkey-overlay-title="Start/pause stopwatch" { spawn "qs" "ipc" "-c" "d3hud" "call" "d3hud" "stopwatch" "toggle"; }
+    Mod+Shift+S hotkey-overlay-title="Reset stopwatch" { spawn "qs" "ipc" "-c" "d3hud" "call" "d3hud" "stopwatch" "reset"; }
+    Mod+Alt+R hotkey-overlay-title="Record screen / stop" { spawn "qs" "ipc" "-c" "d3hud" "call" "d3hud" "record" "screen"; }
+    Mod+Alt+Shift+R hotkey-overlay-title="Record a region" { spawn "qs" "ipc" "-c" "d3hud" "call" "d3hud" "record" "region"; }
+    Mod+Backspace hotkey-overlay-title="Lock the screen" { spawn "sh" "-c" "~/.local/bin/lock.sh"; }
+    Mod+Shift+A hotkey-overlay-title="Restart D3HUD" { spawn "systemctl" "--user" "restart" "d3hud.service"; }
+}
+
+// D3HUD's frame and screen corners use the window radius; keep this in step
+// with windowRadius in config/Theme.qml.
+window-rule {
+    geometry-corner-radius 20
+    clip-to-geometry true
+}

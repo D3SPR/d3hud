@@ -1,0 +1,15 @@
+#!/bin/sh
+# ask-root "why" command [args...]
+#
+# Runs a command as root through run0, and first tells D3HUD's password prompt
+# why, so the WHY box under the island says what you're approving. The reason
+# is only a claim - the box also shows the command line that's really waiting.
+# run0 gives up if nobody answers within 25 seconds.
+if [ $# -lt 2 ]; then
+    echo 'usage: ask-root "why" command [args...]' >&2
+    exit 2
+fi
+why=$1
+shift
+qs ipc -c d3hud call d3hud authReason "$why" >/dev/null 2>&1 || true
+exec run0 "$@"

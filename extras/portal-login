@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+#
+# Opens a captive portal's login page. D3HUD's Portal service runs it when
+# NetworkManager's connectivity check reports a portal, and stops it once the
+# check passes; it also works by hand.
+#
+# Chromium runs as an app window with its own throwaway profile, so stopping
+# this process closes just that window. Without Chromium, it falls back to the
+# default browser.
+#
+# Usage: portal-login [url]
+
+set -euo pipefail
+
+# a plain-HTTP URL: a portal redirects it to its login page
+URL="${1:-http://ping.archlinux.org/nm-check.txt}"
+
+if command -v chromium >/dev/null; then
+    exec chromium \
+        --user-data-dir="${XDG_CACHE_HOME:-$HOME/.cache}/d3hud/portal" \
+        --class=portal-login \
+        --no-first-run --no-default-browser-check \
+        --app="$URL"
+fi
+exec xdg-open "$URL"

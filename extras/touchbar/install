@@ -1,0 +1,31 @@
+#!/bin/sh
+# Builds d3touchbar and has tiny-dfr.service run it instead of tiny-dfr.
+# Usage (as root): touchbar/install USER
+# Undo: rm /etc/systemd/system/tiny-dfr.service.d/d3touchbar.conf,
+#       systemctl daemon-reload, systemctl restart tiny-dfr
+set -eu
+[ "$(id -u)" -eq 0 ] && id "${1:?usage: touchbar/install USER}" >/dev/null
+src=$(dirname "$(readlink -f "$0")")/d3touchbar.c
+bin=/usr/local/lib/dotfiles/d3touchbar
+conf=/etc/systemd/system/tiny-dfr.service.d/d3touchbar.conf
+sum=$(sha256sum < "$src" | cut -c1-16)
+
+install -d -m 755 "${bin%/*}" "${conf%/*}"
+gcc -O2 -Wall -fstack-protector-strong -D_FORTIFY_SOURCE=3 -o "$bin.new" "$src" $(pkg-config --cflags --libs cairo libdrm)
+chmod 755 "$bin.new"
+mv -f "$bin.new" "$bin"
+cat > "$conf" <<EOF
+# Installed by dotfiles touchbar/install.
+# source $sum
+[Unit]
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=
+ExecStart=$bin --user $1
+RuntimeDirectory=d3touchbar
+ReadWritePaths=-/sys/class/backlight/appletb_backlight
+RestartSec=1
+EOF
+systemctl daemon-reload
+systemctl restart tiny-dfr.service

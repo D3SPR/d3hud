@@ -1,0 +1,17 @@
+# ~/.config/systemd/user/d3hud.service
+# systemctl --user enable --now d3hud.service
+[Unit]
+Description=D3HUD shell (Quickshell: island, HUD, palette, notifications)
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+Type=simple
+Slice=session.slice
+ExecStart=/usr/bin/qs -c d3hud
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
